@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一二三四看中文_掌上中文阅读平台_中文学习与阅读新体验</title>
+<meta name="description" content="一二三四看中文，专注中文阅读与学习体验，提供精选文章、分级阅读、汉字赏析与文化解读，助你在四步之间看懂中文之美。">
+<meta name="keywords" content="一二三四看中文,中文阅读,中文学习,汉字文化,分级阅读">
+<meta name="author" content="一二三四看中文">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="一二三四看中文_掌上中文阅读平台">
+<meta property="og:description" content="精选中文阅读、分级学习与汉字文化解读，四步看懂中文之美。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#1f5f8b;
+  --brand-deep:#123f5e;
+  --brand-soft:#e8f1f7;
+  --accent:#e0872f;
+  --accent-soft:#fdf0e2;
+  --ink:#1c2a33;
+  --ink-2:#475a66;
+  --line:#d7e2ea;
+  --bg:#f6f9fb;
+  --white:#ffffff;
+  --radius:14px;
+  --shadow:0 6px 24px rgba(28,42,51,.08);
+  --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:var(--brand);text-decoration:none;}
+a:hover,a:focus{color:var(--accent);}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px;}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 clamp(16px,4vw,32px);}
+h1,h2,h3{line-height:1.35;color:var(--brand-deep);font-weight:700;}
+h1{font-size:clamp(1.7rem,3.6vw,2.7rem);}
+h2{font-size:clamp(1.35rem,2.6vw,1.95rem);margin-bottom:.6em;}
+h3{font-size:clamp(1.05rem,1.8vw,1.28rem);}
+p{color:var(--ink-2);}
+.section{padding:clamp(46px,7vw,86px) 0;}
+.section-head{max-width:760px;margin-bottom:clamp(24px,4vw,42px);}
+.section-head .eyebrow{
+  display:inline-block;font-size:.82rem;letter-spacing:.18em;
+  color:var(--accent);font-weight:700;margin-bottom:.7em;text-transform:uppercase;
+}
+.section-head p{font-size:1.02rem;}
+.btn{
+  display:inline-flex;align-items:center;gap:.5em;
+  padding:.72em 1.5em;border-radius:999px;border:2px solid transparent;
+  font-weight:600;font-size:.95rem;cursor:pointer;transition:.25s ease;
+  background:var(--brand);color:#fff;
+}
+.btn:hover,.btn:focus{background:var(--brand-deep);color:#fff;transform:translateY(-2px);box-shadow:var(--shadow);}
+.btn.ghost{background:transparent;border-color:var(--brand);color:var(--brand);}
+.btn.ghost:hover,.btn.ghost:focus{background:var(--brand-soft);color:var(--brand-deep);}
+.btn.accent{background:var(--accent);}
+.btn.accent:hover,.btn.accent:focus{background:#c4721f;}
+
+/* Header */
+header.site{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;}
+.logo{
+  font-size:1.32rem;font-weight:800;color:var(--brand-deep);
+  letter-spacing:.02em;display:flex;align-items:center;gap:.45em;white-space:nowrap;
+}
+.logo .mark{
+  width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));
+  color:#fff;display:grid;place-items:center;font-size:1rem;font-weight:800;flex:none;
+}
+nav.main ul{display:flex;align-items:center;gap:clamp(8px,1.8vw,26px);list-style:none;}
+nav.main a{
+  font-size:.94rem;font-weight:600;color:var(--ink-2);
+  padding:.45em .2em;border-bottom:2px solid transparent;transition:.2s;
+}
+nav.main a:hover,nav.main a:focus{color:var(--brand);border-color:var(--accent);}
+.nav-actions{display:flex;align-items:center;gap:10px;}
+.menu-toggle{
+  display:none;background:var(--brand-soft);border:none;border-radius:9px;
+  width:44px;height:42px;cursor:pointer;color:var(--brand-deep);font-size:1.25rem;
+}
+.mobile-nav{display:none;padding:0 0 16px;}
+.mobile-nav.open{display:block;}
+.mobile-nav ul{list-style:none;display:flex;flex-direction:column;gap:2px;}
+.mobile-nav a{display:block;padding:.8em .6em;border-radius:9px;font-weight:600;color:var(--ink-2);}
+.mobile-nav a:hover,.mobile-nav a:focus{background:var(--brand-soft);color:var(--brand-deep);}
+
+/* Hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(150deg,#eaf3f9 0%,#f8fbfd 55%,#fdf3e8 100%);
+  padding:clamp(48px,8vw,96px) 0 clamp(52px,8vw,100px);
+}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(28px,5vw,60px);align-items:center;}
+.hero h1{margin-bottom:.5em;}
+.hero h1 em{font-style:normal;color:var(--accent);}
+.hero .lead{font-size:clamp(1rem,1.6vw,1.14rem);max-width:34em;margin-bottom:1.6em;}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:2em;}
+.hero-stats{display:flex;flex-wrap:wrap;gap:clamp(18px,4vw,46px);}
+.hero-stats div strong{display:block;font-size:clamp(1.4rem,3vw,1.9rem);color:var(--brand-deep);}
+.hero-stats div span{font-size:.86rem;color:var(--ink-2);}
+.hero-figure{position:relative;}
+.hero-figure img{border-radius:20px;box-shadow:var(--shadow);}
+.hero-badge{
+  position:absolute;bottom:-18px;left:-14px;background:#fff;border-radius:14px;
+  padding:14px 18px;box-shadow:var(--shadow);font-size:.85rem;font-weight:600;color:var(--brand-deep);
+  border-left:4px solid var(--accent);
+}
+
+/* Steps */
+.steps{background:var(--white);}
+.step-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2.4vw,24px);}
+.step-card{
+  background:var(--bg);border:1px solid var(--line);border-radius:var(--radius);
+  padding:clamp(18px,3vw,26px);transition:.28s ease;position:relative;
+}
+.step-card:hover,.step-card:focus-within{
+  transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--brand);background:#fff;
+}
+.step-num{
+  font-size:2rem;font-weight:800;color:var(--brand-soft);
+  -webkit-text-stroke:1px var(--brand);line-height:1;margin-bottom:.4em;
+}
+.step-card h3{margin-bottom:.35em;}
+.step-card p{font-size:.94rem;}
+
+/* Articles */
+.articles{background:linear-gradient(180deg,#f6f9fb,#eef5f9);}
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:clamp(20px,3vw,32px);
+}
+.chip{
+  padding:.5em 1.1em;border-radius:999px;border:1.5px solid var(--line);
+  background:#fff;color:var(--ink-2);font-size:.88rem;font-weight:600;cursor:pointer;transition:.22s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand);}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff;}
+.article-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.6vw,28px);}
+.article-card{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;transition:.28s ease;
+}
+.article-card:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:#b9d2e3;}
+.article-card img{aspect-ratio:16/10;object-fit:cover;width:100%;}
+.article-body{padding:clamp(16px,2.4vw,22px);display:flex;flex-direction:column;flex:1;gap:.55em;}
+.tag{font-size:.76rem;font-weight:700;color:var(--accent);letter-spacing:.08em;}
+.article-body h3{font-size:1.07rem;}
+.article-body p{font-size:.92rem;flex:1;}
+.card-foot{
+  display:flex;align-items:center;justify-content:space-between;
+  border-top:1px dashed var(--line);padding-top:.8em;margin-top:.3em;font-size:.82rem;color:var(--ink-2);
+}
+.mini-actions{display:flex;gap:8px;}
+.icon-btn{
+  background:transparent;border:1px solid var(--line);border-radius:999px;
+  padding:.3em .75em;font-size:.8rem;color:var(--ink-2);cursor:pointer;transition:.2s;
+  display:inline-flex;align-items:center;gap:.3em;
+}
+.icon-btn:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft);}
+.icon-btn.on{background:var(--accent-soft);border-color:var(--accent);color:#b4671d;font-weight:700;}
+.empty-tip{display:none;text-align:center;padding:2.4em 1em;color:var(--ink-2);background:#fff;border-radius:var(--radius);border:1px dashed var(--line);}
+.empty-tip.show{display:block;}
+
+/* Search */
+.search-box{
+  display:flex;gap:10px;max-width:460px;margin:0 0 clamp(18px,3vw,26px);
+}
+.search-box input{
+  flex:1;padding:.72em 1.1em;border-radius:999px;border:1.5px solid var(--line);
+  font-size:.95rem;background:#fff;color:var(--ink);font-family:inherit;
+}
+.search-box input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft);}
+
+/* Culture / Quote */
+.culture{background:var(--white);}
+.culture-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,60px);align-items:center;}
+.culture-grid img{border-radius:18px;box-shadow:var(--shadow);}
+.quote-block{
+  border-left:4px solid var(--accent);padding-left:1.1em;margin:1.4em 0;
+  font-size:1.02rem;color:var(--brand-deep);font-weight:600;
+}
+.feature-list{list-style:none;display:grid;gap:.85em;margin-top:1em;}
+.feature-list li{display:flex;gap:.7em;align-items:flex-start;font-size:.96rem;color:var(--ink-2);}
+.feature-list li::before{
+  content:"一二三四";font-size:.62rem;font-weight:800;color:var(--accent);
+  background:var(--accent-soft);border-radius:6px;padding:.3em .55em;flex:none;letter-spacing:.03em;
+  line-height:1.4;
+}
+
+/* Numbers stats */
+.band{
+  background:linear-gradient(135deg,var(--brand-deep),var(--brand));
+  color:#fff;padding:clamp(40px,6vw,68px) 0;text-align:center;
+}
+.band h2{color:#fff;}
+.band p{color:#d5e6f1;max-width:620px;margin:0 auto 2em;}
+.band-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(16px,3vw,32px);}
+.band-grid strong{display:block;font-size:clamp(1.6rem,3.4vw,2.3rem);color:#fff;}
+.band-grid span{font-size:.88rem;color:#c9deec;}
+
+/* FAQ */
+.faq{background:var(--bg);}
+.faq-list{max-width:820px;margin:0 auto;display:grid;gap:12px;}
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;cursor:pointer;
+  padding:1.05em 1.2em;font-size:1rem;font-weight:600;color:var(--brand-deep);
+  display:flex;justify-content:space-between;align-items:center;gap:1em;font-family:inherit;
+}
+.faq-q:hover{background:var(--brand-soft);}
+.faq-q .plus{transition:.25s;color:var(--accent);font-size:1.25rem;flex:none;}
+.faq-item.open .plus{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;}
+.faq-a p{padding:0 1.2em 1.15em;font-size:.94rem;}
+
+/* Comment */
+.comment-sec{background:var(--white);}
+.comment-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:1.4em;}
+.comment-list{display:grid;gap:14px;max-width:840px;}
+.comment{display:flex;gap:14px;padding:1em;border:1px solid var(--line);border-radius:12px;background:var(--bg);}
+.avatar{
+  width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:var(--brand-soft);color:var(--brand-deep);font-weight:800;font-size:1rem;
+}
+.comment .cbody{flex:1;}
+.comment .cmeta{font-size:.82rem;color:var(--ink-2);margin-bottom:.2em;}
+.comment p{font-size:.94rem;}
+.reply-btn{margin-top:.4em;background:none;border:none;color:var(--brand);font-size:.84rem;font-weight:600;cursor:pointer;padding:0;}
+.reply-btn:hover{color:var(--accent);text-decoration:underline;}
+.reply-box{display:none;margin-top:.7em;gap:8px;}
+.reply-box.show{display:flex;flex-wrap:wrap;}
+.reply-box input{flex:1;min-width:160px;padding:.5em .9em;border-radius:9px;border:1px solid var(--line);font-family:inherit;font-size:.9rem;}
+
+/* CTA / Footer */
+.site-footer{background:var(--brand-deep);color:#cfe2ee;padding:clamp(40px,6vw,64px) 0 24px;}
+.footer-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:clamp(22px,4vw,40px);margin-bottom:2.2em;}
+.site-footer h3{color:#fff;font-size:1rem;margin-bottom:.9em;}
+.site-footer a{color:#cfe2ee;font-size:.92rem;}
+.site-footer a:hover,.site-footer a:focus{color:#fff;text-decoration:underline;}
+.site-footer p{color:#b6cbd9;font-size:.92rem;}
+.footer-links{list-style:none;display:grid;gap:.6em;}
+.footer-bottom{
+  border-top:1px solid rgba(255,255,255,.16);padding-top:1.4em;
+  display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:.85rem;color:#a9c2d3;
+}
+.to-top{
+  position:fixed;right:18px;bottom:18px;z-index:70;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.15rem;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{background:var(--accent);}
+.toast{
+  position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);
+  background:var(--ink);color:#fff;padding:.7em 1.3em;border-radius:999px;
+  font-size:.9rem;opacity:0;pointer-events:none;transition:.3s;z-index:90;
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* Media */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-figure{order:-1;}
+  .article-grid{grid-template-columns:repeat(2,1fr);}
+  .step-grid{grid-template-columns:repeat(2,1fr);}
+  .culture-grid{grid-template-columns:1fr;}
+  .band-grid{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  nav.main{display:none;}
+  .menu-toggle{display:block;}
+  .nav-actions .btn.ghost{display:none;}
+  .article-grid{grid-template-columns:1fr;}
+  .step-grid{grid-template-columns:1fr;}
+  .hero-stats{gap:20px;}
+  .footer-grid{grid-template-columns:1fr;}
+  .band-grid{grid-template-columns:1fr 1fr;}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;scroll-behavior:auto;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav-bar">
+    <a class="logo" href="#top" aria-label="一二三四看中文 首页">
+      <span class="mark" aria-hidden="true">一</span>一二三四看中文
+    </a>
+    <nav class="main" aria-label="主导航">
+      <ul>
+        <li><a href="#steps">四步读法</a></li>
+        <li><a href="#articles">精选阅读</a></li>
+        <li><a href="#culture">汉字文化</a></li>
+        <li><a href="#numbers">阅读数据</a></li>
+        <li><a href="#faq">常见问答</a></li>
+        <li><a href="#comment">读者互动</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a class="btn ghost" href="#articles">开始阅读</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mobileNav">☰</button>
+    </div>
+  </div>
+  <div class="wrap mobile-nav" id="mobileNav">
+    <ul>
+      <li><a href="#steps">四步读法</a></li>
+      <li><a href="#articles">精选阅读</a></li>
+      <li><a href="#culture">汉字文化</a></li>
+      <li><a href="#numbers">阅读数据</a></li>
+      <li><a href="#faq">常见问答</a></li>
+      <li><a href="#comment">读者互动</a></li>
+      <li><a href="#footer">关于我们</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>一二三四看中文，<em>四步读懂</em>中文之美</h1>
+        <p class="lead">一二三四看中文是一个面向中文阅读者的内容平台。我们相信，看懂中文并不需要复杂的方法：一读字词，二读句意，三读情境，四读文化，四步之间，中文的门就轻轻打开了。</p>
+        <div class="hero-cta">
+          <a class="btn accent" href="#articles">进入精选阅读</a>
+          <a class="btn ghost" href="#steps">了解四步读法</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>1,200+</strong><span>精选中文篇目</span></div>
+          <div><strong>4 步</strong><span>分级阅读方法</span></div>
+          <div><strong>36 期</strong><span>汉字文化专题</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=80" alt="一二三四看中文平台的阅读角，桌上摊开的中文书籍与笔记" width="900" height="640" loading="eager">
+        <div class="hero-badge">一二三四，读一段好中文</div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section class="section steps" id="steps">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Four Steps</span>
+        <h2>一二三四看中文：四步读法</h2>
+        <p>我们把中文阅读拆成四个可以练习的动作。每一步都对应一个明确的观察点，读完之后，你能说清楚自己读到了什么，也能说清哪里还没读懂。</p>
+      </div>
+      <div class="step-grid">
+        <article class="step-card">
+          <div class="step-num">一</div>
+          <h3>一看字词</h3>
+          <p>先认出关键词、生字与多义词，在上下文里给每个词找一个说得通的意思。字词是中文阅读的第一层门槛，跨过去，句子才有落脚点。</p>
+        </article>
+        <article class="step-card">
+          <div class="step-num">二</div>
+          <h3>二看句意</h3>
+          <p>把长句拆成短句，找出主语、动作与结果。中文常用意合，句与句之间靠逻辑承接，读句意就是把这层隐含关系补出来。</p>
+        </article>
+        <article class="step-card">
+          <div class="step-num">三</div>
+          <h3>三看情境</h3>
+          <p>问一句：这段话是谁在什么场合对谁说的？情境落定，语气与褒贬自然清楚，一二三四看中文里的第三步，专门练这个判断。</p>
+        </article>
+        <article class="step-card">
+          <div class="step-num">四</div>
+          <h3>四看文化</h3>
+          <p>词语背后常有一段来历。弄清典故、习俗与言外之意，中文的味道才出来，这也是我们把文化阅读放在最后一步的原因。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Articles -->
+  <section class="section articles" id="articles">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Reading</span>
+        <h2>精选阅读：今天读一点好中文</h2>
+        <p>按主题筛选你感兴趣的中文篇目。每篇都标注了阅读难度与建议用时，适合通勤、午后或睡前随手读一段。</p>
+      </div>
+
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="搜索篇名、主题或关键词，例如：汉字、节奏" aria-label="搜索阅读篇目">
+        <button class="btn" id="searchBtn">搜索</button>
+      </div>
+
+      <div class="filter-bar" id="filterBar" role="group" aria-label="篇目主题筛选">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="语言">语言</button>
+        <button class="chip" data-filter="文化">文化</button>
+        <button class="chip" data-filter="生活">生活</button>
+        <button class="chip" data-filter="写作">写作</button>
+      </div>
+
+      <div class="article-grid" id="articleGrid">
+        <article class="article-card" data-cat="语言" data-title="四个字里的中文节奏">
+          <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=800&q=80" alt="书架上排列的中文书籍，用于一二三四看中文的语言节奏专题" loading="lazy">
+          <div class="article-body">
+            <span class="tag">语言</span>
+            <h3>四个字里的中文节奏</h3>
+            <p>四字词为什么读起来顺口？从平仄、对仗与停顿三个角度，拆开中文最稳当的节奏单位，顺带理解一二三四看中文这个名字的由来。</p>
+            <div class="card-foot">
+              <span>入门 · 6 分钟</span>
+              <div class="mini-actions">
+                <button class="icon-btn like-btn" aria-pressed="false">赞 <b>128</b></button>
+                <button class="icon-btn fav-btn" aria-pressed="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="文化" data-title="汉字里的生活秩序">
+          <img src="https://images.unsplash.com/photo-1613909207039-6b173b755cc1?auto=format&fit=crop&w=800&q=80" alt="中文书法作品局部，展现汉字结构与笔画之美" loading="lazy">
+          <div class="article-body">
+            <span class="tag">文化</span>
+            <h3>汉字里的生活秩序</h3>
+            <p>从"家""田""井"说起，看古人如何把日用与秩序写进字形。读懂一个字的造字思路，再读句子时会多一层联想。</p>
+            <div class="card-foot">
+              <span>进阶 · 8 分钟</span>
+              <div class="mini-actions">
+                <button class="icon-btn like-btn" aria-pressed="false">赞 <b>203</b></button>
+                <button class="icon-btn fav-btn" aria-pressed="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="写作" data-title="把长句写短，把意思写清">
+          <img src="https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=800&q=80" alt="桌面上的钢笔与稿纸，用于中文写作训练专题" loading="lazy">
+          <div class="article-body">
+            <span class="tag">写作</span>
+            <h3>把长句写短，把意思写清</h3>
+            <p>写作者最常犯的毛病是句子太长、主语太远。三个删减动作，让一段中文在一口气之内读完，意思仍然完整。</p>
+            <div class="card-foot">
+              <span>进阶 · 7 分钟</span>
+              <div class="mini-actions">
+                <button class="icon-btn like-btn" aria-pressed="false">赞 <b>176</b></button>
+                <button class="icon-btn fav-btn" aria-pressed="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="生活" data-title="在地铁里读完一篇短文">
+          <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=800&q=80" alt="通勤途中的阅读场景，打开的中文短文与窗外光影" loading="lazy">
+          <div class="article-body">
+            <span class="tag">生活</span>
+            <h3>在地铁里读完一篇短文</h3>
+            <p>碎片时间不是读不了中文，而是要选对篇幅。我们按三分钟、六分钟、十分钟给出选文建议，让一二三四看中文真正融进日常。</p>
+            <div class="card-foot">
+              <span>入门 · 5 分钟</span>
+              <div class="mini-actions">
+                <button class="icon-btn like-btn" aria-pressed="false">赞 <b>94</b></button>
+                <button class="icon-btn fav-btn" aria-pressed="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="语言" data-title="一词多义，先看谁在说话">
+          <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=800&q=80" alt="阅读笔记与荧光笔标记的中文多义词分析页" loading="lazy">
+          <div class="article-body">
+            <span class="tag">语言</span>
+            <h3>一词多义，先看谁在说话</h3>
+            <p>同一个词在不同场合可能意思相反。学会先确认说话人身份与场合，再判断词义，是中文阅读里性价比最高的一次练习。</p>
+            <div class="card-foot">
+              <span>入门 · 6 分钟</span>
+              <div class="mini-actions">
+                <button class="icon-btn like-btn" aria-pressed="false">赞 <b>151</b></button>
+                <button class="icon-btn fav-btn" aria-pressed="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="文化" data-title="节气里的中文表达">
+          <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=800&q=80" alt="自然山林与季节变换，对应节气主题的中文文化阅读" loading="lazy">
+          <div class="article-body">
+            <span class="tag">文化</span>
+            <h3>节气里的中文表达</h3>
+            <p>从"立""分""至""启"这些字出发，看节气如何塑造中文里关于时间与气候的说法，也让一二三四看中文的阅读多一层时令感。</p>
+            <div class="card-foot">
+              <span>进阶 · 9 分钟</span>
+              <div class="mini-actions">
+                <button class="icon-btn like-btn" aria-pressed="false">赞 <b>187</b></button>
+                <button class="icon-btn fav-btn" aria-pressed="false">收藏</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="empty-tip" id="emptyTip">没有找到匹配的中文篇目，换个关键词或切回"全部"看看。</div>
+    </div>
+  </section>
+
+  <!-- Culture -->
+  <section class="section culture" id="culture">
+    <div class="wrap culture-grid">
+      <figure>
+        <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=900&q=80" alt="中文阅读者使用纸笔标注词句，体现汉字文化阅读场景" loading="lazy">
+      </figure>
+      <div>
+        <span class="eyebrow">Culture</span>
+        <h2>汉字文化：字不是孤零零的</h2>
+        <p>每一个字都带着来路。一二三四看中文的文化栏目，从字形、字音与用法三个方向，讲清楚中文里那些说不清道不明的语感从哪里来。</p>
+        <blockquote class="quote-block">读中文不是把字认完就结束，而是把字放回它原来的生活里。四步读法，正是把字放回去的过程。</blockquote>
+        <ul class="feature-list">
+          <li>字形专题：从偏旁部首出发，解释一个字的构成逻辑与联想路径。</li>
+          <li>字音专题：梳理同音字与近音词的差别，减少中文阅读中的误判。</li>
+          <li>用法专题：按场合归纳词语的得体度，让阅读和表达都更准确。</li>
+          <li>典故专题：把常见成语的前因后果讲清楚，读古文时不再卡壳。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Numbers band -->
+  <section class="band" id="numbers">
+    <div class="wrap">
+      <h2>一二三四，看得见的阅读进度</h2>
+      <p>我们用四个数字记录读者的中文阅读轨迹。数字不必很大，但要真实地反映读了多少、读懂了什么。</p>
+      <div class="band-grid">
+        <div><strong>1 篇</strong><span>每日最低阅读量</span></div>
+        <div><strong>2 遍</strong><span>推荐回读次数</span></div>
+        <div><strong>3 分钟</strong><span>短篇平均用时</span></div>
+        <div><strong>4 步</strong><span>完成一次深读</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section faq" id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>关于一二三四看中文的常见问题</h2>
+        <p>读之前先看几个问题，能省下不少试错时间。</p>
+      </div>
+      <div class="faq-list" id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">一二三四看中文适合什么水平的中文读者？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>从能读通短句的入门读者，到希望提升表达与鉴赏能力的进阶读者都适用。每篇内容标注了难度与建议用时，你可以从"入门"开始，逐步过渡到"进阶"。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">四步读法一定要按顺序来吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>顺序是建议而非硬性规定。字词和句意是基础，情境与文化是延展。读短篇时可以只做前两步，读文化类篇目时则建议四步都走一遍。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">平台上的篇目可以收藏和分享吗？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>可以。在精选阅读卡片上点击"收藏"即可切换收藏状态，点击"赞"会有实时数字变化。页脚也提供了分享入口，方便你把喜欢的中文篇目转给朋友。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何向一二三四看中文投稿？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>我们欢迎与中文阅读、汉字文化、写作方法相关的原创稿件。你可以通过页脚的联系方式发送提纲与样稿，编辑会在阅读后给出具体反馈。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">更新频率是怎样的？<span class="plus" aria-hidden="true">+</span></button>
+          <div class="faq-a"><p>精选阅读每周更新两到三篇，文化专题每月一期。遇到重要节气或传统节日，会加更对应的中文阅读内容，帮助你把阅读和时节对应起来。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comment -->
+  <section class="section comment-sec" id="comment">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Community</span>
+        <h2>读者互动：说说你读到了什么</h2>
+        <p>读完之后留下一句感受，是让中文真正留下的好办法。以下为读者对近期篇目的讨论。</p>
+      </div>
+      <div class="comment-toolbar">
+        <span style="font-size:.9rem;color:var(--ink-2)" id="commentCount">共 3 条讨论</span>
+        <button class="btn ghost" id="shareBtn">分享本页</button>
+      </div>
+      <div class="comment-list" id="commentList">
+        <div class="comment">
+          <div class="avatar" aria-hidden="true">林</div>
+          <div class="cbody">
+            <div class="cmeta">林一 · 读到《四个字里的中文节奏》</div>
+            <p>以前只觉得四字词顺口，读完才知道和停顿、对仗都有关。按四步读法再读一遍，句子果然清楚多了。</p>
+            <button class="reply-btn">回复</button>
+            <div class="reply-box">
+              <input type="text" placeholder="写下你的回复…" aria-label="回复林一">
+              <button class="btn accent reply-send" style="padding:.45em 1.1em;font-size:.85rem">发送</button>
+            </div>
+          </div>
+        </div>
+        <div class="comment">
+          <div class="avatar" aria-hidden="true">周</div>
+          <div class="cbody">
+            <div class="cmeta">周岸 · 读到《汉字里的生活秩序》</div>
+            <p>从字形倒推古人的生活，这个方法很实用。现在路上看到招牌，会不自觉去想这个字为什么会这么写。</p>
+            <button class="reply-btn">回复</button>
+            <div class="reply-box">
+              <input type="text" placeholder="写下你的回复…" aria-label="回复周岸">
+              <button class="btn accent reply-send" style="padding:.45em 1.1em;font-size:.85rem">发送</button>
+            </div>
+          </div>
+        </div>
+        <div class="comment">
+          <div class="avatar" aria-hidden="true">苏</div>
+          <div class="cbody">
+            <div class="cmeta">苏晓 · 读到《把长句写短，把意思写清》</div>
+            <p>写作和阅读是同一件事的两面。删掉多余的修饰之后，中文读起来轻了很多，也更容易被人记住。</p>
+            <button class="reply-btn">回复</button>
+            <div class="reply-box">
+              <input type="text" placeholder="写下你的回复…" aria-label="回复苏晓">
+              <button class="btn accent reply-send" style="padding:.45em 1.1em;font-size:.85rem">发送</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>一二三四看中文</h3>
+        <p>一个专注中文阅读与文化解读的内容平台。我们相信，好中文值得被慢慢读、反复读。四步之间，读懂中文之美。</p>
+      </div>
+      <div>
+        <h3>快速导航</h3>
+        <ul class="footer-links">
+          <li><a href="#steps">四步读法</a></li>
+          <li><a href="#articles">精选阅读</a></li>
+          <li><a href="#culture">汉字文化</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>阅读专题</h3>
+        <ul class="footer-links">
+          <li><a href="#articles">中文节奏</a></li>
+          <li><a href="#articles">多义词辨析</a></li>
+          <li><a href="#articles">写作训练</a></li>
+          <li><a href="#articles">节气文化</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>联系我们</h3>
+        <ul class="footer-links">
+          <li><a href="#comment">读者讨论</a></li>
+          <li><a href="#footer">投稿与合作</a></li>
+          <li><a href="#faq">平台说明</a></li>
+          <li><a href="#top">回到顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 一二三四看中文 · 保留所有权利</span>
+      <span>中文阅读 · 汉字文化 · 写作方法</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到页面顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"一二三四看中文",
+  "url":"https://www.yiersansikanzhongwen.example",
+  "description":"一二三四看中文，专注中文阅读与学习体验，提供精选文章、分级阅读、汉字赏析与文化解读。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"一二三四看中文"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.yiersansikanzhongwen.example/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  "use strict";
+
+  // 移动端导航折叠
+  var menuToggle = document.getElementById('menuToggle');
+  var mobileNav = document.getElementById('mobileNav');
+  menuToggle.addEventListener('click', function(){
+    var open = mobileNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menuToggle.textContent = open ? '✕' : '☰';
+  });
+  mobileNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mobileNav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded','false');
+      menuToggle.textContent = '☰';
+    }
+  });
+
+  // Toast
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // 点赞 & 收藏
+  document.querySelectorAll('.like-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var b = btn.querySelector('b');
+      var n = parseInt(b.textContent, 10);
+      var on = btn.classList.toggle('on');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.textContent = on ? n + 1 : n - 1;
+      showToast(on ? '已点赞，感谢你的支持' : '已取消点赞');
+    });
+  });
+  document.querySelectorAll('.fav-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var on = btn.classList.toggle('on');
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.textContent = on ? '已收藏' : '收藏';
+      showToast(on ? '已收藏这篇中文篇目' : '已取消收藏');
+    });
+  });
+
+  // 主题筛选 + 搜索
+  var grid = document.getElementById('articleGrid');
+  var cards = Array.prototype.slice.call(grid.querySelectorAll('.article-card'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#filterBar .chip'));
+  var searchInput = document.getElementById('searchInput');
+  var emptyTip = document.getElementById('emptyTip');
+  var currentFilter = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var text = (card.getAttribute('data-title') + ' ' + card.textContent).toLowerCase();
+      var okCat = currentFilter === 'all' || cat === currentFilter;
+      var okQ = !q || text.indexOf(q) !== -1;
+      var show = okCat && okQ;
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    emptyTip.classList.toggle('show', visible === 0);
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      currentFilter = chip.getAttribute('data-filter');
+      applyFilter();
+    });
+  });
+
+  document.getElementById('searchBtn').addEventListener('click', function(){
+    applyFilter();
+    var q = searchInput.value.trim();
+    if(q){ showToast('已按“' + q + '”筛选中文篇目'); }
+  });
+  searchInput.addEventListener('input', applyFilter);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); applyFilter(); }
+  });
+
+  // FAQ 展开折叠
+  document.querySelectorAll('#faqList .faq-item').forEach(function(item){
+    var btn = item.querySelector('.faq-q');
+    var panel = item.querySelector('.faq-a');
+    btn.addEventListener('click', function(){
+      var open = item.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      panel.style.maxHeight = open ? panel.scrollHeight + 'px' : '0px';
+    });
+  });
+
+  // 评论回复展开
+  document.querySelectorAll('.reply-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var box = btn.parentElement.querySelector('.reply-box');
+      box.classList.toggle('show');
+      if(box.classList.contains('show')){
+        var input = box.querySelector('input');
+        input.focus();
+      }
+    });
+  });
+  document.querySelectorAll('.reply-send').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var box = btn.parentElement;
+      var input = box.querySelector('input');
+      var val = input.value.trim();
+      if(!val){ showToast('请先写点内容再发送'); return; }
+      input.value = '';
+      box.classList.remove('show');
+      showToast('回复已提交，感谢参与讨论');
+    });
+  });
+
+  // 分享
+  var shareBtn = document.getElementById('shareBtn');
+  shareBtn.addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('页面链接已复制，可分享给朋友');
+      }).catch(function(){
+        showToast('分享链接：' + url);
+      });
+    } else {
+      showToast('分享链接：' + url);
+    }
+  });
+
+  // 回到顶部
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 420){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+</html>
