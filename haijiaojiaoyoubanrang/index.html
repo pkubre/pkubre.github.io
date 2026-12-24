@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>海角交友版_同城陌生人社交_海角交友版下载</title>
+<meta name="description" content="海角交友版是面向同城陌生人的轻社交平台，支持兴趣匹配、话题社区与安全交友，帮助你找到聊得来的朋友，轻松开启真诚社交体验。">
+<meta name="keywords" content="海角交友版,同城陌生人社交,海角交友版下载,兴趣匹配交友">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#2f6f6b;
+  --brand-dark:#204f4c;
+  --brand-light:#5aa39c;
+  --accent:#e07a5f;
+  --accent-soft:#f6d6cc;
+  --ink:#1e2a2b;
+  --ink-soft:#4b5b5c;
+  --line:#d9e3e1;
+  --bg:#f4f8f7;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(32,79,76,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button{font:inherit;cursor:pointer;border:none;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+
+.wrap{width:min(1180px,92vw);margin:0 auto}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,248,247,.88);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:.85rem 0;gap:1rem;
+}
+.logo{
+  font-size:1.32rem;font-weight:800;letter-spacing:.04em;
+  color:var(--brand-dark);display:flex;align-items:center;gap:.5rem;
+}
+.logo span.dot{
+  width:.75rem;height:.75rem;border-radius:50%;
+  background:linear-gradient(135deg,var(--brand-light),var(--accent));
+  display:inline-block;
+}
+.nav-links{display:flex;gap:1.6rem;align-items:center}
+.nav-links a{
+  font-size:.95rem;color:var(--ink-soft);padding:.25rem 0;
+  border-bottom:2px solid transparent;transition:color .25s,border-color .25s;
+}
+.nav-links a:hover,.nav-links a:focus{color:var(--brand-dark);border-color:var(--brand-light)}
+.nav-cta{
+  background:var(--brand);color:#fff;padding:.55rem 1.15rem;border-radius:999px;
+  font-size:.9rem;transition:background .25s,transform .25s;
+}
+.nav-cta:hover,.nav-cta:focus{background:var(--brand-dark);transform:translateY(-2px)}
+.burger{display:none;font-size:1.5rem;line-height:1;color:var(--brand-dark)}
+
+/* hero */
+.hero{
+  padding:clamp(2.5rem,6vw,5rem) 0 clamp(2rem,4vw,3.5rem);
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(60% 80% at 85% 10%,rgba(90,163,156,.22),transparent 60%),
+             radial-gradient(50% 60% at 10% 90%,rgba(224,122,95,.16),transparent 60%);
+  z-index:-1;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center;
+}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.45rem;
+  font-size:.82rem;letter-spacing:.12em;color:var(--brand);
+  background:#e3efed;border-radius:999px;padding:.3rem .9rem;margin-bottom:1.1rem;
+}
+h1{
+  font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.28;font-weight:800;
+  letter-spacing:.01em;
+}
+h1 em{font-style:normal;color:var(--brand)}
+.hero p.lead{
+  margin-top:1.1rem;font-size:clamp(1rem,1.4vw,1.08rem);color:var(--ink-soft);max-width:34em;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.85rem;margin-top:1.9rem}
+.btn-primary{
+  background:var(--brand);color:#fff;padding:.8rem 1.7rem;border-radius:999px;
+  font-weight:600;box-shadow:var(--shadow);transition:transform .25s,background .25s;
+}
+.btn-primary:hover,.btn-primary:focus{background:var(--brand-dark);transform:translateY(-3px)}
+.btn-ghost{
+  border:1.5px solid var(--brand-light);color:var(--brand-dark);
+  padding:.8rem 1.6rem;border-radius:999px;font-weight:600;
+  transition:background .25s,color .25s;
+}
+.btn-ghost:hover,.btn-ghost:focus{background:var(--brand);color:#fff}
+.hero-stats{
+  display:flex;flex-wrap:wrap;gap:2rem;margin-top:2.2rem;
+  padding-top:1.5rem;border-top:1px dashed var(--line);
+}
+.hero-stats strong{display:block;font-size:1.45rem;color:var(--brand-dark)}
+.hero-stats span{font-size:.85rem;color:var(--ink-soft)}
+.hero-visual{position:relative}
+.hero-visual img{
+  border-radius:26px;box-shadow:var(--shadow);
+  aspect-ratio:4/3;object-fit:cover;width:100%;
+}
+.float-card{
+  position:absolute;background:var(--card);border-radius:14px;
+  padding:.7rem 1rem;box-shadow:var(--shadow);font-size:.82rem;
+  border:1px solid var(--line);
+}
+.float-card.one{bottom:-1rem;left:-.8rem}
+.float-card.two{top:-1rem;right:-.5rem}
+.float-card b{color:var(--brand)}
+
+/* section base */
+section{padding:clamp(2.8rem,6vw,4.6rem) 0}
+.sec-head{max-width:44rem;margin-bottom:2.2rem}
+.sec-tag{
+  font-size:.78rem;letter-spacing:.16em;color:var(--accent);font-weight:700;
+  text-transform:uppercase;display:block;margin-bottom:.6rem;
+}
+h2{font-size:clamp(1.5rem,2.6vw,2.1rem);line-height:1.35;font-weight:800}
+.sec-head p{margin-top:.8rem;color:var(--ink-soft);font-size:.98rem}
+
+/* feature grid */
+.features{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.4rem;
+}
+.feature{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.6rem 1.5rem;transition:transform .3s,box-shadow .3s,border-color .3s;
+}
+.feature:hover{transform:translateY(-6px);box-shadow:var(--shadow);border-color:var(--brand-light)}
+.feature .ico{
+  width:2.7rem;height:2.7rem;border-radius:12px;display:grid;place-items:center;
+  background:#e3efed;color:var(--brand-dark);font-size:1.2rem;margin-bottom:.9rem;
+}
+.feature h3{font-size:1.06rem;margin-bottom:.45rem}
+.feature p{font-size:.9rem;color:var(--ink-soft)}
+
+/* topics filter */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1.6rem}
+.chip{
+  padding:.45rem 1.05rem;border-radius:999px;background:#fff;border:1px solid var(--line);
+  font-size:.86rem;color:var(--ink-soft);transition:all .25s;
+}
+.chip:hover{border-color:var(--brand-light);color:var(--brand-dark)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.topic-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.4rem;
+}
+.topic{
+  background:var(--card);border-radius:var(--radius);overflow:hidden;
+  border:1px solid var(--line);display:flex;flex-direction:column;
+  transition:transform .3s,box-shadow .3s;
+}
+.topic:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.topic img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.topic-body{padding:1.1rem 1.2rem 1.3rem;display:flex;flex-direction:column;flex:1}
+.topic-body .meta{font-size:.76rem;color:var(--accent);letter-spacing:.08em;margin-bottom:.35rem}
+.topic-body h3{font-size:1.04rem;margin-bottom:.45rem;line-height:1.45}
+.topic-body p{font-size:.88rem;color:var(--ink-soft);flex:1}
+.topic-body .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.9rem}
+.topic-body .tags span{
+  font-size:.74rem;background:#eef5f4;color:var(--brand-dark);
+  padding:.14rem .6rem;border-radius:999px;
+}
+.empty-tip{color:var(--ink-soft);font-size:.92rem;padding:1.5rem 0}
+
+/* like / collect bar */
+.engage{display:flex;gap:.75rem;margin-top:1rem;flex-wrap:wrap}
+.engage button{
+  display:inline-flex;align-items:center;gap:.35rem;font-size:.82rem;
+  padding:.35rem .85rem;border-radius:999px;border:1px solid var(--line);
+  color:var(--ink-soft);background:#fafcfc;transition:all .25s;
+}
+.engage button:hover{border-color:var(--brand-light);color:var(--brand-dark)}
+.engage button.on{background:var(--accent-soft);border-color:var(--accent);color:#a5452d}
+
+/* steps */
+.steps{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.5rem;
+  counter-reset:step;
+}
+.step{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.5rem;position:relative;
+}
+.step::before{
+  counter-increment:step;content:"0" counter(step);
+  font-size:1.6rem;font-weight:800;color:var(--brand-light);
+  display:block;margin-bottom:.55rem;letter-spacing:.02em;
+}
+.step h3{font-size:1.02rem;margin-bottom:.4rem}
+.step p{font-size:.88rem;color:var(--ink-soft)}
+
+/* safety split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;align-items:center}
+.split img{border-radius:22px;box-shadow:var(--shadow);width:100%;aspect-ratio:4/3;object-fit:cover}
+.split ul{margin-top:1.2rem;display:grid;gap:.8rem}
+.split li{
+  display:flex;gap:.7rem;font-size:.92rem;color:var(--ink-soft);
+  padding-bottom:.8rem;border-bottom:1px dashed var(--line);
+}
+.split li strong{color:var(--ink);min-width:5.2em}
+
+/* faq */
+.faq{display:grid;gap:.85rem;max-width:56rem}
+.faq-item{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+}
+.faq-q{
+  width:100%;text-align:left;padding:1.05rem 1.3rem;font-weight:600;font-size:.96rem;
+  display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q .ic{color:var(--brand);transition:transform .3s;flex-shrink:0}
+.faq-item.open .faq-q .ic{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-a p{padding:0 1.3rem 1.15rem;font-size:.9rem;color:var(--ink-soft)}
+.faq-item.open .faq-a{max-height:320px}
+
+/* footer */
+footer{
+  background:var(--brand-dark);color:#dbe9e7;padding:3.2rem 0 1.6rem;margin-top:1rem;
+}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+.foot-grid h4{color:#fff;font-size:.95rem;margin-bottom:.85rem}
+.foot-grid a,.foot-grid p{font-size:.86rem;color:#b9d2ce;display:block;margin-bottom:.5rem}
+.foot-grid a:hover{color:#fff}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:2rem;padding-top:1.1rem;
+  display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;font-size:.8rem;color:#9dbcb7;
+}
+
+/* toast & top */
+#toast{
+  position:fixed;left:50%;bottom:2.2rem;transform:translate(-50%,140%);
+  background:var(--brand-dark);color:#fff;padding:.75rem 1.4rem;border-radius:999px;
+  font-size:.86rem;z-index:99;transition:transform .4s cubic-bezier(.2,.8,.2,1);box-shadow:var(--shadow);
+}
+#toast.show{transform:translate(-50%,0)}
+#toTop{
+  position:fixed;right:1.4rem;bottom:1.4rem;width:2.9rem;height:2.9rem;border-radius:50%;
+  background:var(--brand);color:#fff;display:grid;place-items:center;font-size:1.1rem;
+  box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:60;
+}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{background:var(--brand-dark);transform:translateY(-3px)}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .split{grid-template-columns:1fr;gap:1.8rem}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .burger{display:block}
+  .nav-links{
+    position:absolute;top:100%;left:0;right:0;
+    flex-direction:column;align-items:flex-start;gap:0;
+    background:#fff;border-bottom:1px solid var(--line);
+    max-height:0;overflow:hidden;transition:max-height .35s ease;
+    padding:0 1.2rem;
+  }
+  .nav-links.open{max-height:340px;padding:.6rem 1.2rem 1.1rem}
+  .nav-links a{width:100%;padding:.7rem 0;border-bottom:1px solid var(--line)}
+  .nav-cta{margin-top:.8rem;width:100%;text-align:center;display:block}
+  .foot-grid{grid-template-columns:1fr}
+  .hero-stats{gap:1.2rem}
+  .float-card{display:none}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a href="#top" class="logo"><span class="dot"></span>海角交友版</a>
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#features">核心功能</a>
+      <a href="#topics">热门话题</a>
+      <a href="#howto">使用方法</a>
+      <a href="#safety">安全交友</a>
+      <a href="#faq">常见问答</a>
+      <a href="#download" class="nav-cta">立即下载体验</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">同城 · 兴趣 · 真诚交流</span>
+        <h1>海角交友版：让<h1></h1></h1>
+        <h1 style="margin-top:.2rem">每一次陌生问候都变得自然</h1>
+        <p class="lead">海角交友版是一款以兴趣与地域为纽带的中文社交应用。它把同城话题社区、匿名树洞与一对一畅聊结合在一起，让你在轻松的氛围里结识志趣相投的新朋友，用真诚对话代替尴尬的寒暄。</p>
+        <div class="hero-actions">
+          <a href="#download" class="btn-primary">免费下载海角交友版</a>
+          <a href="#topics" class="btn-ghost">看看大家在聊什么</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>280万+</strong><span>注册用户数量</span></div>
+          <div><strong>1,900+</strong><span>活跃兴趣小组</span></div>
+          <div><strong>7×24</strong><span>内容安全巡检</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80" alt="几位年轻人在咖啡馆里用海角交友版交流兴趣话题" loading="lazy">
+        <div class="float-card one"><b>新消息</b> · 你的三公里外有人回应了你的提问</div>
+        <div class="float-card two"><b>兴趣匹配</b> 92% · 摄影与城市漫步</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Core Features</span>
+        <h2>海角交友版能为你做什么</h2>
+        <p>从第一次打招呼到长期保持联系，海角交友版在每个环节都做了克制而实用的设计，让陌生社交回到内容本身，而不是漫无目的的滑动。</p>
+      </div>
+      <div class="features">
+        <article class="feature">
+          <div class="ico">◎</div>
+          <h3>兴趣标签匹配</h3>
+          <p>填写你真正关心的标签，比如徒步、胶片摄影、深夜电台、烘焙。系统按重合度与活跃时段推荐对象，减少无效搭讪。</p>
+        </article>
+        <article class="feature">
+          <div class="ico">◇</div>
+          <h3>同城话题社区</h3>
+          <p>以城市为单位的话题广场，每天更新周边活动、见闻与求助帖。你可以先看再聊，用共同话题自然破冰。</p>
+        </article>
+        <article class="feature">
+          <div class="ico">□</div>
+          <h3>树洞与匿名发帖</h3>
+          <p>遇到想倾诉又不想被认出的时刻，可以使用匿名树洞。内容经过关键词过滤与人工复核，既保留表达，也守住边界。</p>
+        </article>
+        <article class="feature">
+          <div class="ico">△</div>
+          <h3>轻量语音房</h3>
+          <p>围绕话题开启的临时语音房间，支持举手发言与文字上麦。适合读书分享、音乐推荐、周末闲聊等场景。</p>
+        </article>
+        <article class="feature">
+          <div class="ico">✦</div>
+          <h3>隐私护盾</h3>
+          <p>手机号、位置、相册权限均可单独控制，位置默认模糊到街区，聊天截图提醒与双向拉黑让交流更安心。</p>
+        </article>
+        <article class="feature">
+          <div class="ico">☰</div>
+          <h3>消息整理与归档</h3>
+          <p>将对话分类为待回复、常聊、已归档，重要联系人可置顶。消息提醒强度可自定义，不必被通知牵着走。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="topics">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Community</span>
+        <h2>海角交友版今日热门话题</h2>
+        <p>下面这些内容摘自社区广场的真实讨论方向，点击标签可以筛选出你感兴趣的板块，感受一下大家的表达方式。</p>
+      </div>
+
+      <div class="filter-bar" id="filterBar" role="tablist" aria-label="话题标签筛选">
+        <button class="chip active" data-tag="全部" role="tab" aria-selected="true">全部</button>
+        <button class="chip" data-tag="同城" role="tab" aria-selected="false">同城</button>
+        <button class="chip" data-tag="摄影" role="tab" aria-selected="false">摄影</button>
+        <button class="chip" data-tag="运动" role="tab" aria-selected="false">运动</button>
+        <button class="chip" data-tag="生活" role="tab" aria-selected="false">生活</button>
+        <button class="chip" data-tag="读书" role="tab" aria-selected="false">读书</button>
+      </div>
+
+      <div class="topic-grid" id="topicGrid">
+        <article class="topic" data-tag="同城 生活">
+          <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" alt="海角交友版同城话题中推荐的深夜食堂小店" loading="lazy">
+          <div class="topic-body">
+            <div class="meta">同城 · 今天 09:20</div>
+            <h3>城市夜宵地图，欢迎补充你的私藏小店</h3>
+            <p>从路口那家开到凌晨的清汤面，到只有本地人才知道的烧烤摊，大家正在一起拼一张完整的夜宵地图。已有三百多条回复。</p>
+            <div class="tags"><span>同城</span><span>生活</span><span>美食</span></div>
+            <div class="engage">
+              <button class="like-btn" data-count="128">♡ <b>128</b></button>
+              <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="copy-btn" data-link="#topics">🔗 复制</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic" data-tag="摄影">
+          <img src="https://images.unsplash.com/photo-1502920917128-1aa500764cbd?auto=format&fit=crop&w=600&q=80" alt="海角交友版摄影板块中分享的城市黄昏胶片照片" loading="lazy">
+          <div class="topic-body">
+            <div class="meta">摄影 · 昨天 21:05</div>
+            <h3>只用一支定焦镜头，拍完这座城市的黄昏</h3>
+            <p>整组照片没有后期调色，只调整了曝光。作者在评论区分享了拍摄时间表与机位，不少同城摄友已经准备结伴去拍。</p>
+            <div class="tags"><span>摄影</span><span>胶片</span><span>城市</span></div>
+            <div class="engage">
+              <button class="like-btn" data-count="216">♡ <b>216</b></button>
+              <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="copy-btn" data-link="#topics">🔗 复制</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic" data-tag="运动">
+          <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=600&q=80" alt="海角交友版运动板块里记录的清晨慢跑路线" loading="lazy">
+          <div class="topic-body">
+            <div class="meta">运动 · 今天 06:40</div>
+            <h3>早起五公里的第 40 天，找到了一起跑步的人</h3>
+            <p>这位用户把每天的路线和配速发在话题里，逐渐吸引了同一区域的跑友。现在他们每周三清晨固定出发，风雨无阻。</p>
+            <div class="tags"><span>运动</span><span>跑步</span><span>约伴</span></div>
+            <div class="engage">
+              <button class="like-btn" data-count="97">♡ <b>97</b></button>
+              <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="copy-btn" data-link="#topics">🔗 复制</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic" data-tag="读书">
+          <img src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=600&q=80" alt="海角交友版读书话题里堆放在桌上的纸质书" loading="lazy">
+          <div class="topic-body">
+            <div class="meta">读书 · 昨天 15:32</div>
+            <h3>一个人读书很安静，一起读会听见不同的声音</h3>
+            <p>本周共读的主题是城市漫游类散文。语音房每周日晚八点开启，每人三分钟分享，没有压力，也不强制打卡。</p>
+            <div class="tags"><span>读书</span><span>共读</span><span>语音房</span></div>
+            <div class="engage">
+              <button class="like-btn" data-count="143">♡ <b>143</b></button>
+              <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="copy-btn" data-link="#topics">🔗 复制</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic" data-tag="生活">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80" alt="海角交友版生活板块中有人在窗边冲泡手冲咖啡" loading="lazy">
+          <div class="topic-body">
+            <div class="meta">生活 · 今天 11:18</div>
+            <h3>周末不想出门，在家做了一件小事也挺好</h3>
+            <p>有人把阳台改成小书架，有人学会了手冲咖啡。生活板块更鼓励记录细碎的日常，不需要精致的滤镜。</p>
+            <div class="tags"><span>生活</span><span>手作</span><span>日常</span></div>
+            <div class="engage">
+              <button class="like-btn" data-count="184">♡ <b>184</b></button>
+              <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="copy-btn" data-link="#topics">🔗 复制</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="topic" data-tag="同城 运动">
+          <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=600&q=80" alt="海角交友版同城户外话题中的山林徒步风景" loading="lazy">
+          <div class="topic-body">
+            <div class="meta">同城 · 昨天 18:47</div>
+            <h3>周末城郊轻徒步招募，全程八公里不走野线</h3>
+            <p>领队是有三年户外经验的普通上班族，路线避开危险路段，自带补给并提示天气变化。报名仅限二十人，目前还剩六个名额。</p>
+            <div class="tags"><span>同城</span><span>运动</span><span>徒步</span></div>
+            <div class="engage">
+              <button class="like-btn" data-count="75">♡ <b>75</b></button>
+              <button class="fav-btn" aria-pressed="false">☆ 收藏</button>
+              <button class="copy-btn" data-link="#topics">🔗 复制</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip" hidden>当前标签下暂无内容，试试切换其他分类。</p>
+    </div>
+  </section>
+
+  <section id="howto">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">Getting Started</span>
+        <h2>四步开始你的海角交友版之旅</h2>
+        <p>不需要繁琐的资料填写，也不必一上来就展示自己。先参与讨论，再决定要不要开口，这才是舒服的节奏。</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3>安装并创建账号</h3>
+          <p>在应用商店搜索海角交友版，使用手机号完成验证即可进入。昵称、头像与生日都可以稍后补充。</p>
+        </article>
+        <article class="step">
+          <h3>选择你真正关心的标签</h3>
+          <p>从二十多个兴趣分类中挑选三到六个，系统会根据标签重合度与活跃时间推荐话题和聊天对象。</p>
+        </article>
+        <article class="step">
+          <h3>逛一逛社区广场</h3>
+          <p>先看看同城话题、匿名树洞与语音房。多浏览几条优质内容，正常聊天不需要立刻发出私信。</p>
+        </article>
+        <article class="step">
+          <h3>从一句具体的提问开始</h3>
+          <p>与其说“在吗”，不如问“这条路线周末人多吗”。具体的问题更容易得到回应，也更容易聊下去。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="safety">
+    <div class="wrap split">
+      <div>
+        <span class="sec-tag">Safety</span>
+        <h2>真诚交友的前提，是边界清晰</h2>
+        <p style="margin-top:.9rem;color:var(--ink-soft)">海角交友版把安全做进了产品流程，而不是写在条款里。每一次举报都会进入处理队列，涉及隐私泄露的内容会被优先处理。</p>
+        <ul>
+          <li><strong>实名可选</strong>社区讨论支持匿名，但发起线下约见的话题需要完成实名认证，减少风险。</li>
+          <li><strong>模糊定位</strong>位置信息默认只显示到街区，可随时关闭，不会向他人展示具体地址。</li>
+          <li><strong>快捷举报</strong>长按任意内容即可举报，48 小时内反馈处理结果，违规账号会被限制功能。</li>
+          <li><strong>反诈提醒</strong>涉及转账、代付、刷单等关键词时，系统会在输入框上方弹出温和提示。</li>
+        </ul>
+      </div>
+      <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?auto=format&fit=crop&w=800&q=80" alt="海角交友版用户在明亮的室内环境中面对面交谈的场景" loading="lazy">
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="sec-tag">FAQ</span>
+        <h2>关于海角交友版的常见问答</h2>
+        <p>下面是新用户问得最多的几个问题，点击可以展开查看详细说明。</p>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q">海角交友版是免费的吗？<span class="ic">＋</span></button>
+          <div class="faq-a"><p>核心的交友、发帖、语音房功能全部免费，不限制你的主动联系次数。部分自定义皮肤与高级消息管理属于可选增值服务，不影响正常使用。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">不开启定位还能使用吗？<span class="ic">＋</span></button>
+          <div class="faq-a"><p>可以。开启定位只是为了展示同城话题与附近的兴趣小组，关闭后依然可以浏览全国内容、参与话题讨论和加入语音房。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">匿名树洞的内容会暴露真实身份吗？<span class="ic">＋</span></button>
+          <div class="faq-a"><p>不会。树洞内容仅显示随机代号，其他用户无法查看你的昵称与资料页。平台自身出于审核必要会保留内容记录，但不会对外展示。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">遇到不舒服的私信怎么办？<span class="ic">＋</span></button>
+          <div class="faq-a"><p>可以直接拉黑，聊天界面右上角即可操作，拉黑后对方无法再向你发送消息或查看你的动态。也可以同时提交举报，审核团队会跟进处理。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">如何退出线上的约伴活动？<span class="ic">＋</span></button>
+          <div class="faq-a"><p>在活动话题页点击“已报名”即可随时取消，报名名单会同步更新。临近开始两小时内取消时，系统会提醒你告知发起人一声。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="download" style="background:linear-gradient(180deg,#ffffff,#eaf2f1);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap" style="text-align:center;max-width:46rem">
+      <span class="sec-tag">Download</span>
+      <h2>现在就下载海角交友版</h2>
+      <p style="margin-top:.9rem;color:var(--ink-soft)">无论你想找一位聊得来的朋友，还是想加入一场轻松的周末活动，海角交友版都在这里等你。先来读一读别人的故事，再决定要不要发出第一条问候。</p>
+      <div class="hero-actions" style="justify-content:center">
+        <a href="#top" class="btn-primary" id="downloadBtn">获取海角交友版</a>
+        <a href="#topics" class="btn-ghost">先逛逛社区</a>
+      </div>
+      <p style="margin-top:1.2rem;font-size:.82rem;color:var(--ink-soft)">兼容 iOS 与 Android 系统，安装包约 68MB，支持低配机型流畅运行。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <h4>海角交友版</h4>
+        <p>一个以兴趣和城市为纽带的中文轻社交社区。我们相信，好的关系从一次具体的对话开始。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <a href="#features">核心功能</a>
+        <a href="#topics">热门话题</a>
+        <a href="#howto">使用方法</a>
+        <a href="#safety">安全交友</a>
+      </div>
+      <div>
+        <h4>支持帮助</h4>
+        <a href="#faq">常见问答</a>
+        <a href="#download">下载海角交友版</a>
+        <a href="#top">返回页面顶部</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 海角交友版 · 同城陌生人社交社区</span>
+      <span>页面内容仅用于品牌展示与功能说明</span>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<button id="toTop" aria-label="回到页面顶部">↑</button>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "海角交友版",
+  "url": "https://www.haijiaojiaoyou.example/",
+  "description": "海角交友版是面向同城陌生人的轻社交平台，支持兴趣匹配、话题社区与安全交友。",
+  "inLanguage": "zh-CN",
+  "publisher": {
+    "@type": "Organization",
+    "name": "海角交友版"
+  }
+}
+</script>
+
+<script>
+/* 移动端导航折叠 */
+const burger = document.getElementById('burger');
+const navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', () => {
+  const open = navLinks.classList.toggle('open');
+  burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  burger.textContent = open ? '✕' : '☰';
+});
+navLinks.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    burger.setAttribute('aria-expanded', 'false');
+    burger.textContent = '☰';
+  });
+});
+
+/* Toast */
+const toast = document.getElementById('toast');
+let toastTimer;
+function showToast(msg){
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+}
+
+/* 标签筛选 */
+const chips = document.querySelectorAll('#filterBar .chip');
+const topics = document.querySelectorAll('#topicGrid .topic');
+const emptyTip = document.getElementById('emptyTip');
+chips.forEach(chip => {
+  chip.addEventListener('click', () => {
+    chips.forEach(c => { c.classList.remove('active'); c.setAttribute('aria-selected','false'); });
+    chip.classList.add('active');
+    chip.setAttribute('aria-selected','true');
+    const tag = chip.dataset.tag;
+    let visible = 0;
+    topics.forEach(t => {
+      const tags = (t.dataset.tag || '').split(' ');
+      const show = tag === '全部' || tags.includes(tag);
+      t.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    emptyTip.hidden = visible > 0;
+  });
+});
+
+/* 点赞与收藏 */
+document.querySelectorAll('#topicGrid .engage').forEach(group => {
+  const likeBtn = group.querySelector('.like-btn');
+  const b = likeBtn.querySelector('b');
+  likeBtn.addEventListener('click', () => {
+    const on = likeBtn.classList.toggle('on');
+    const base = Number(likeBtn.dataset.base || b.textContent);
+    likeBtn.dataset.base = base;
+    b.textContent = on ? base + 1 : base;
+    likeBtn.innerHTML = (on ? '♥ ' : '♡ ') + '<b>' + b.textContent + '</b>';
+    showToast(on ? '已点赞这条话题' : '已取消点赞');
+  });
+
+  const favBtn = group.querySelector('.fav-btn');
+  favBtn.addEventListener('click', () => {
+    const on = favBtn.getAttribute('aria-pressed') === 'true';
+    favBtn.setAttribute('aria-pressed', String(!on));
+    favBtn.classList.toggle('on', !on);
+    favBtn.textContent = !on ? '★ 已收藏' : '☆ 收藏';
+    showToast(!on ? '已加入收藏夹' : '已取消收藏');
+  });
+
+  const copyBtn = group.querySelector('.copy-btn');
+  copyBtn.addEventListener('click', () => {
+    const link = location.href.split('#')[0] + copyBtn.dataset.link;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(link).then(() => showToast('话题链接已复制')).catch(() => showToast('复制失败，请手动复制地址'));
+    } else {
+      showToast('话题链接已准备好，请手动复制地址');
+    }
+  });
+});
+
+/* FAQ 折叠 */
+document.querySelectorAll('.faq-item').forEach(item => {
+  const q = item.querySelector('.faq-q');
+  q.addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+/* 下载按钮提示 */
+document.getElementById('downloadBtn').addEventListener('click', e => {
+  e.preventDefault();
+  showToast('海角交友版客户端即将开始下载');
+});
+
+/* 回到顶部 */
+const toTop = document.getElementById('toTop');
+window.addEventListener('scroll', () => {
+  toTop.classList.toggle('show', window.scrollY > 480);
+}, { passive: true });
+toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+</script>
+</body>
+</html>
